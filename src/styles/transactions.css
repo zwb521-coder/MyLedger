@@ -1,0 +1,299 @@
+.entry-form-heading,
+.transaction-detail-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.entry-form-heading > p {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+.entry-section-title {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 24px;
+}
+.entry-section-title:first-child {
+  margin-top: 0;
+}
+.entry-section-title > span {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--color-blue-soft);
+  color: var(--color-blue);
+  font-size: 12px;
+}
+.entry-section-title h2 {
+  font-size: 14px;
+}
+.transaction-form .transaction-amount {
+  font-size: 32px;
+  min-height: 68px;
+  font-variant-numeric: tabular-nums;
+}
+.category-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.category-picker .button {
+  padding: 8px 4px;
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+.category-picker .button[aria-pressed='true'] {
+  color: var(--color-blue);
+  border-color: var(--color-blue);
+  background: var(--color-blue-soft);
+}
+.entry-more,
+.statistics-rate-field {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.entry-savebar {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 8px);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 12px 0 0;
+  margin-top: 24px;
+  z-index: 5;
+}
+.entry-savebar .button {
+  flex: 1;
+  min-height: 48px;
+  font-size: 15px;
+}
+html[data-keyboard='true'] .primary-nav {
+  display: none;
+}
+html[data-keyboard='true'] .entry-savebar {
+  bottom: calc(var(--keyboard-inset, 0px) + 8px);
+}
+.transaction-effects {
+  background: var(--color-surface-secondary);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 20px;
+}
+.transaction-effects h3 {
+  font-size: 13px;
+}
+.transaction-effects ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.transaction-effects li {
+  padding: 10px 0;
+}
+.transaction-effects li + li {
+  border-top: 1px solid var(--color-border);
+}
+.transaction-effects li > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.transaction-effects li strong,
+.transaction-effects li span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.transaction-effects li p {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 6px;
+}
+.transaction-effects li .balance-warning {
+  color: var(--color-expense);
+}
+.exchange-rate-live {
+  margin-top: 16px;
+  padding: 10px;
+  color: var(--color-blue);
+  background: var(--color-blue-soft);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.exchange-asset-sync {
+  margin-top: 12px;
+}
+.transaction-form .checkbox-row input {
+  width: 20px;
+  min-height: 20px;
+  height: 20px;
+  padding: 0;
+}
+.detail-rate .button {
+  margin-top: 12px;
+}
+.refund-context {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.transaction-list li + li {
+  border-top: 1px solid var(--color-border);
+}
+.transaction-list li > a {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 5px 10px;
+  padding: 18px 0;
+}
+.transaction-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  grid-row: 1 / span 2;
+  color: var(--color-blue);
+  background: var(--color-blue-soft);
+}
+.transaction-income,
+.transaction-refund {
+  color: var(--color-income);
+  background: var(--color-income-bg);
+}
+.transaction-expense {
+  color: var(--color-expense);
+  background: var(--color-expense-bg);
+}
+.transaction-list-text {
+  min-width: 0;
+  grid-column: 2;
+}
+.transaction-list-text h3 {
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+}
+.transaction-list-text p {
+  color: var(--color-muted);
+  font-size: 11px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.transaction-list-amount {
+  min-width: 0;
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 16px;
+  font-weight: 600;
+}
+.transaction-list-amount small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 3px;
+}
+.transaction-list a > svg {
+  grid-column: 3;
+  grid-row: 1;
+  color: var(--color-muted);
+}
+.post-transaction-assets {
+  grid-column: 2 / -1;
+  min-width: 0;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 10px;
+  background: var(--color-surface-secondary);
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.post-transaction-assets > span {
+  display: block;
+}
+.post-transaction-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--color-text);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.asset-reconstruction-note {
+  color: var(--color-muted);
+  font-size: 11px;
+  margin-top: 16px;
+  line-height: 1.8;
+}
+.transaction-detail-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.transaction-note {
+  white-space: pre-wrap;
+}
+.detail-rate,
+.fee-detail,
+.refund-detail {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+}
+.account-detail-grid small {
+  display: block;
+}
+.original-totals {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.original-totals p {
+  margin-top: 8px;
+  color: var(--color-muted);
+  line-height: 1.9;
+}
+@media (min-width: 600px) {
+  .transaction-list li > a {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 180px) 16px;
+  }
+  .transaction-icon {
+    grid-row: 1;
+  }
+  .transaction-list-amount {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .transaction-list a > svg {
+    grid-column: 4;
+  }
+}
+@media (min-width: 1000px) {
+  .entry-savebar {
+    bottom: 12px;
+  }
+}

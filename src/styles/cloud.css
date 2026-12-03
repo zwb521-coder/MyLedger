@@ -1,0 +1,90 @@
+.session-gate {
+  max-width: 640px;
+  margin: max(32px, env(safe-area-inset-top)) auto;
+  padding: 20px;
+}
+.session-gate .finance-form {
+  margin-top: 20px;
+}
+.cloud-page .cloud-account,
+.cloud-key {
+  overflow-wrap: anywhere;
+}
+.cloud-source,
+.cloud-conflict {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.cloud-page label,
+.session-gate label {
+  display: grid;
+  gap: 8px;
+}
+.cloud-page .checkbox-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cloud-page .checkbox-row input {
+  width: 20px;
+  min-height: 24px;
+  flex: 0 0 20px;
+}
+.cloud-diff {
+  overflow: auto;
+  max-height: 440px;
+  margin-top: 12px;
+}
+.cloud-diff table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.cloud-diff th,
+.cloud-diff td {
+  padding: 8px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  min-width: 120px;
+  max-width: 260px;
+  overflow-wrap: anywhere;
+}
+.cloud-changed {
+  background: var(--color-blue-soft);
+}
+.cloud-page details {
+  margin: 12px 0;
+}
+.cloud-page select,
+.cloud-page label input:not([type='checkbox']) {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface-secondary);
+  color: var(--color-text);
+  font-size: var(--font-input);
+}
+.cloud-version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.cloud-version {
+  min-width: 0;
+  padding: 12px;
+  background: var(--color-surface-secondary);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.cloud-version p {
+  margin: 8px 0;
+}
+@media (max-width: 560px) {
+  .cloud-version-grid {
+    grid-template-columns: 1fr;
+  }
+}

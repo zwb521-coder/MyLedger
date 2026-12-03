@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-test/
+dist-cloud-test/
+dist-pwa-a/
+dist-pwa-b/
+dist-pwa-c/
+release/
+test-results-pwa/
+test-results-cloud/
+test-results/
+test-results-cold-reopen/
+playwright-report/
+package-lock.json
+docs/screenshots/

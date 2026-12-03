@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --color-bg: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f7f8fb;
+  --color-sidebar: #fbfcfe;
+  --color-text: #202634;
+  --color-muted: #667085;
+  --color-soft: #737d90;
+  --color-border: #e9ecf2;
+  --color-blue: #006be0;
+  --color-blue-solid: #007aff;
+  --color-on-blue: #ffffff;
+  --color-blue-soft: #eaf3ff;
+  --color-income: #187d68;
+  --color-income-bg: #eaf6f0;
+  --color-expense: #a76a29;
+  --color-expense-bg: #fcf2e7;
+  --shadow-card: 0 3px 16px #20304f03;
+  --shadow-nav: 0 -3px 24px #16294b05;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --radius-small: 10px;
+  --radius-medium: 14px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --font-caption: 12px;
+  --font-small: 13px;
+  --font-body: 14px;
+  --font-input: 16px;
+  --font-heading: 28px;
+  --touch-target: 44px;
+  --nav-height: 74px;
+  --sidebar-width: 216px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #101114;
+  --color-surface: #1c1e24;
+  --color-surface-secondary: #24272f;
+  --color-sidebar: #17191e;
+  --color-text: #f1f3f8;
+  --color-muted: #a3adbf;
+  --color-soft: #929eb2;
+  --color-border: #2e333e;
+  --color-blue: #78b4ff;
+  --color-blue-solid: #007aff;
+  --color-blue-soft: #172d49;
+  --color-income: #79cfb0;
+  --color-income-bg: #1e342e;
+  --color-expense: #e4b077;
+  --color-expense-bg: #382c20;
+  --shadow-card: none;
+  --shadow-nav: 0 -3px 24px #00000018;
+}
