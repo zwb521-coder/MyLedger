@@ -6,9 +6,9 @@
 
 **正式版本0.8.1：月度独立汇率，已发布。** 用户确认后已更新同一Cloudflare站点及原Supabase项目。设置增加月度汇率，月统计/月报显示本月汇率，首页/预算/统计统一，全年逐月折算相加。原币、实际成交及账户余额保持；IndexedDB schema8、JSON格式2/schema7。481项不同本地测试逐项通过，正式34公开资源及Edge/WebKit的11页面离线冷启动通过。详见 [更新与验收](docs/MONTHLY_RATES.md)；下方0.8.0说明保留为历史。
 
-**当前正式站点：[myledger-1nm.pages.dev](https://myledger-1nm.pages.dev/)。** 已按用户要求部署到Cloudflare Pages，33个公开资源内容/MIME校验、Edge/WebKit正式离线冷启动及10页面检查通过；用户手机Safari已确认“离线资源已准备”。热铁盒旧站保留。新域名是独立本地数据空间，先从原站备份，再登录同一账号同步或默认合并JSON，不能把空列表视作数据丢失。部署与安装见 [安装与离线](docs/PWA_GUIDE.md)。下文热铁盒说明保留为历史记录。
+**当前正式站点：[myledger-1nm.pages.dev](https://myledger-1nm.pages.dev/)。** 已按用户要求部署到Cloudflare Pages，33个公开资源内容/MIME校验、Edge/WebKit正式离线冷启动及10页面检查通过；用户手机Safari已确认“离线资源已准备”。新域名是独立本地数据空间，先从原站备份，再登录同一账号同步或默认合并JSON，不能把空列表视作数据丢失。部署与安装见 [安装与离线](docs/PWA_GUIDE.md)。
 
-当前为**第八阶段：PWA、部署与最终验收**（v0.8.0，IndexedDB schema v7，JSON 格式 v2/schema6）。沿用轻记界面和原账本结构，新增静态资源离线缓存、主动更新保护、MyLedger 安装入口与按需加载。正式站点为 [zwbjz.rth1.xyz](https://zwbjz.rth1.xyz/)，发布状态和人工验收边界以 [第八阶段验收](docs/STAGE_8_ACCEPTANCE.md) 为准。部署见 [热铁盒教程](docs/DEPLOYMENT.md)，手机使用见 [安装与离线](docs/PWA_GUIDE.md)，同步见 [Supabase 配置](docs/SUPABASE_SETUP.md)。
+当前为**第八阶段：PWA、部署与最终验收**（v0.8.0，IndexedDB schema v7，JSON 格式 v2/schema6）。沿用轻记界面和原账本结构，新增静态资源离线缓存、主动更新保护、MyLedger 安装入口与按需加载。正式站点为 [myledger-1nm.pages.dev](https://myledger-1nm.pages.dev/)，发布状态和人工验收边界以 [第八阶段验收](docs/STAGE_8_ACCEPTANCE.md) 为准。部署见 [Cloudflare Pages 部署](docs/DEPLOYMENT.md)，手机使用见 [安装与离线](docs/PWA_GUIDE.md)，同步见 [Supabase 配置](docs/SUPABASE_SETUP.md)。
 
 ## 本地运行
 

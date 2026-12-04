@@ -31,7 +31,7 @@ npm run dev
 
 访问 `http://127.0.0.1:5173/#/settings/cloud`。Vite 环境变量变更后重启开发服务。`npm run build` 不读取开发专用文件，使用 `.env.production.local` 中同样两项公开值；此机器已经配置。所有 VITE_ 变量都会进入公开产物，不得存放管理员密钥。
 
-生产回调已于2026-10-25随Cloudflare迁移在管理后台实际更新：Site URL为 `https://myledger-1nm.pages.dev/`；精确Redirect URLs保留热铁盒根地址及其 `?recovery=1`，新增Pages根地址及 `https://myledger-1nm.pages.dev/?recovery=1`，共4项。未改SQL、用户或云账本。正式邮件链路仍需用户验收，未配置SMTP；详见 [Cloudflare部署记录](CLOUDFLARE_DEPLOYMENT.md)。
+生产回调使用 Cloudflare Pages 正式入口：Site URL 为 `https://myledger-1nm.pages.dev/`；Redirect URLs 包含 `https://myledger-1nm.pages.dev/` 和 `https://myledger-1nm.pages.dev/?recovery=1`。配置说明见 [部署](DEPLOYMENT.md)。正式邮件链路仍需用户验收。
 
 ## 数据库迁移
 
@@ -115,7 +115,7 @@ IndexedDB 优先。新增、修改、删除、账户、预算、周期确认及�
 
 ## iPhone 与 Windows 验收
 
-两设备使用同一 HTTPS 站点及同一账号；手机上的 127.0.0.1 指向手机本身，不能访问电脑。不同来源的原本机库各自隔离。正式地址是 `https://zwbjz.rth1.xyz/`，生产 URL 配置及真机清单见 [部署](DEPLOYMENT.md) 和 [安装](PWA_GUIDE.md)。
+两设备使用同一 HTTPS 站点及同一账号；手机上的 127.0.0.1 指向手机本身，不能访问电脑。不同来源的原本机库各自隔离。正式地址是 `https://myledger-1nm.pages.dev/`，生产 URL 配置及真机清单见 [部署](DEPLOYMENT.md) 和 [安装](PWA_GUIDE.md)。
 
 - Windows 备份后迁移上传，iPhone 登录并下载，核对每个账户的 MYR/CNY 原币余额、预算和周期状态。
 - 两设备分别新增不同交易，前台等待或手动同步，确认均存在且不重复。

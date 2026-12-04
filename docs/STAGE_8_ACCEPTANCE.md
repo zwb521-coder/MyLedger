@@ -1,8 +1,8 @@
 # 第八阶段验收记录
 
-日期：2026-10-25，项目 `F:\JIZ`，v0.8.0。当前正式地址 **https://myledger-1nm.pages.dev/**，用户明确要求改用Cloudflare Pages；原热铁盒站点保留。本页按实际结果更新，部分实体安装/真实两机及邮件项目尚未验收，不能称作“八阶段全部完成”。
+日期：2026-10-25，项目 `F:\JIZ`，v0.8.0。当前正式地址 **https://myledger-1nm.pages.dev/**，使用 Cloudflare Pages 静态托管。本页按实际结果更新，部分实体安装/真实两机及邮件项目尚未验收，不能称作“八阶段全部完成”。
 
-最新部署结果：Cloudflare后台34/34文件上传成功；33个公开文件HTTP/MIME/SHA256全部通过，1个_headers由平台解析。Edge/WebKit对正式域名的注册、32个静态缓存键、断网关闭页面后重新打开、10个页面离线访问全部通过。用户手机Safari已明确确认离线资源准备完成。Supabase Site URL已改新域名，新增两项精确回调且保留两项旧回调，共4项；SQL/财务数据未变。完整发布包、哈希、报告和迁移数据边界见 [Cloudflare部署记录](CLOUDFLARE_DEPLOYMENT.md)。下文热铁盒403与旧包过程保留为历史，已不代表新站状态。
+最新部署结果：Cloudflare后台34/34文件上传成功；33个公开文件HTTP/MIME/SHA256全部通过，1个_headers由平台解析。Edge/WebKit对正式域名的注册、32个静态缓存键、断网关闭页面后重新打开、10个页面离线访问全部通过。用户手机Safari已明确确认离线资源准备完成。Supabase Site URL已改新域名，新增两项精确回调且保留两项旧回调，共4项；SQL/财务数据未变。部署步骤见 [Cloudflare Pages 部署](DEPLOYMENT.md)。
 
 ## 交付内容
 
@@ -11,7 +11,7 @@
 - [x] VitePWA injectManifest/Workbox 公开静态白名单、全部懒加载资源离线缓存；无 Supabase/API/Auth运行时缓存、无登录查询缓存键。
 - [x] 就绪/离线/检查失败反馈、安装说明；手动更新，草稿与保存中保护，不强刷其他标签；分 scope 回收旧缓存，不操作业务库。
 - [x] 页面/设置分块及 PNG生成按需加载；页面加载失败提示；iPhone/iPad/Windows、深浅色/减少动画沿用并测试。
-- [x] 生产公开 Supabase 配置、构建校验脚本、ZIP及SHA256打包流程、热铁盒/回调/安装/离线/备份教程。
+- [x] 生产公开 Supabase 配置、构建校验脚本、ZIP及SHA256打包流程、Cloudflare Pages/回调/安装/离线/备份教程。
 - [x] Cloudflare正式部署34文件成功（33公开资源及_headers控制文件）；旧站保留。
 - [x] 新站正式Service Worker200/JavaScript，全资源HTTP/MIME/内容检查通过，Edge/WebKit真实离线冷启动通过，用户手机离线就绪已确认。
 - [x] 真实Supabase后台Site URL已更新，4项精确Redirect URLs已保存（新旧域名各2项）。
@@ -44,26 +44,7 @@ IndexedDB 仍 schema7/13仓库；原 `qingji-ledger`、guest/UID库名、账户/
 
 ## 生产与人工项目
 
-再次复核（2026-10-25 20:26，UTC+8）：在正式根入口、实际08:20:54.816Z构建点击“检查应用更新”，新产生的错误明确为注册/sw.js时HTTP403。独立GET同址也返回403、Content-Type:text/html、Cache-Control:no-store，响应头日期为12:26:28 UTC。后台只读确认sw.js约17KB且存在；精确/sw.js的Content-Type:text/javascript; charset=utf-8及“不存储”规则仍已保存，无屏蔽操作。本轮没有改配置或账本。后台下载未成功取得文件，本次未完成线上字节一致性复核；不能把本地通过等同正式离线通过。新截图stage8-offline-recheck-20261025.jpg，正式离线安装仍未恢复。
-
-
-手机最新复验：用户已确认实际构建08:20:54.816Z，完整错误为“TypeError: Script https://zwbjz.rth1.xyz/sw.js load failed”。终端2026-10-25 08:36:33 UTC对同一公开脚本再次得到403及HTML类型。因此当前问题位于脚本加载/托管访问层，手机的具体HTTP码未直接取得，不能声称手机一定也是403。正常公开JS请求需要由平台恢复可用；未停用安全防护或伪造200响应。
-
-本地另补充所有Cache.open/match/put与异步写入错误的公开文件/错误名称诊断，保留首个具体HTTP错误，安装失败绝不返回假响应。注入真实Cache.put的QuotaExceededError后验证失败提示及恢复安装；PWA最终22/22通过，typecheck、生产构建和发布校验通过，总计464项不同测试已逐项验证。新版诊断包MyLedger-0.8.0-20261025T083359Z.zip，SHA256 b53a7cff8a1721d21120efd7c3938f19412b8cf0aa79d612e740d792925dbbc2，33文件807315字节。本轮确认脚本加载失败后未继续上传这个诊断构建；线上仍为已确认的08:20:54.816Z版本。后文082057包及上传截图对应线上构建，不冒充083359已部署。
-
-手机复验：用户先反馈Safari“下载失败”，后提供完整错误“TypeError: Cannot update a null/nonexistent service worker registration”。确认需要处理注册检查后又失效的竞态，不把它直接等同测试浏览器的/sw.js HTTP403。修复在update拒绝该类失效错误时重新注册固定脚本/作用域；HTTP及网络错误仍原样提示，不注销SW、不清缓存或账本。安装页显示构建时间，供识别旧代码。最终20项Edge/WebKit真实SW测试全通过；本次新增4项分别覆盖失效对象回退及安装页手动检测已有注册的新版本。过程中只register的实现未触发已有版本更新，被新增测试检出并修正；最终保留正常update和失效专用回退。
-
-用户自行开通会员后，PNG/SVG权限恢复。原27项文本和另外6项图标/Manifest均上传成功；最终更新按先24个assets、后index.html/version.json/sw.js执行。保留原404.html及旧哈希文件；托管旧sw.js曾重命名为sw-before-mime-fix.js作为静态回滚副本，未操作账本。后台代码视图和正式页面DOM都确认最新入口为 `assets/index-CMdGhSrQ.js`。
-
-正式应用入口和设置/安装页面可以打开；但本次测试浏览器“安装与离线 → 检查应用更新 → 离线检查详情”明确报错：`Failed to register a ServiceWorker ... /sw.js: A bad HTTP response code (403) was received when fetching the script.` 用户多次完成验证码后，入口可用而SW仍被平台保护拦截。首页导航另出现动态模块加载失败，终端对该已部署HomePage-Bbg_Dnbn.js的只读请求也返回403，正式全部页面导航未验收通过。没有停用安全防护，也没有自动完成验证码。终端只读检查曾得到SW的200及与dist一致SHA256，但该次缺少Content-Type；后续又返回403，不能把其中一次200当成浏览器安装成功。
-
-![正式安装页的Service Worker 403错误](screenshots/stage8-production-sw-403.jpg)
-
-热铁盒已保存精确 `/sw.js` 页面规则：Content-Type为 `text/javascript; charset=utf-8`、缓存“不存储”。由于WAF的403仍先行出现，响应头规则的公开生效尚未验证。`npm run check:deployment` 在第一个文件403时停止：仅检查1/33项，报告 `release/deployment-check.json`，不是全资源验收通过。待平台允许正常Service Worker与公开静态请求后，再检查33文件内容/MIME和正式离线冷启动；用户手机Safari结果单独记录，不把测试浏览器限制直接推定为所有设备不可用。
-
-交付包：`F:\JIZ\release\MyLedger-0.8.0-20261025T082057Z.zip`。SHA256：`38531f63d22563091a682c3ed1a3045547cb3ca0ffac027cce4c31d02a38e36f`；同目录有ZIP和逐文件校验清单。全部33文件、807015字节，顶层index.html，无账本备份、源代码或环境文件。修复了首次安装失败及注册检查后失效的Safari竞态，可在同页重新注册，不刷新或清除账本；最终PWA20项通过，既有云同步16项已通过。
-
-已在用户登录的Supabase项目Authentication → URL Configuration保存：Site URL `https://zwbjz.rth1.xyz/`；精确允许 `https://zwbjz.rth1.xyz/` 和 `https://zwbjz.rth1.xyz/?recovery=1`，页面显示Total URLs 2。未读取管理员密钥、未重跑SQL、未写入真实测试交易。匿名Auth健康200、RPC及13表401检查通过。真实生产账号邮件回调及两真机同步仍未冒充通过。
+Cloudflare Pages 正式资源及 Edge/WebKit 离线冷启动已验证，用户手机已确认离线资源准备完成。实体主屏幕安装、真实账号两机同步和邮件验证/找回密码链路仍按人工清单验收。自动测试与用户真实账本隔离；不以模拟器结果替代真机结果。
 
 ## 验收方式
 

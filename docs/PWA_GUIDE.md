@@ -2,7 +2,7 @@
 
 当前0.8.2已修复Safari“Response served by service worker has redirections”。首页已打不开时，在原Safari保持联网打开 [恢复入口](https://myledger-1nm.pages.dev/repair)，点“修复入口，保留账本”，等成功后返回应用；不清Safari网站数据。该页只重建本版本公开静态缓存，不清账本/队列/登录信息，详见 [恢复说明](PWA_REPAIR.md)。
 
-正式入口：[https://myledger-1nm.pages.dev/](https://myledger-1nm.pages.dev/)。用户手机已确认离线资源准备完成。热铁盒旧地址保留为数据备份来源。不同浏览器、域名、端口和安装环境可能使用不同存储；安装后先核对账户，不要因空列表清理旧站点数据。
+正式入口：[https://myledger-1nm.pages.dev/](https://myledger-1nm.pages.dev/)。用户手机已确认离线资源准备完成。不同浏览器、域名、端口和安装环境可能使用不同存储；安装后先核对账户，不要因空列表清理旧站点数据。
 
 ## iPhone / iPad
 
